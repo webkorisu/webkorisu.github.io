@@ -1,91 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Progate-korisu</title>
-  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<!-- © 2026 YUCCHI. 無断複製・再配布禁止 -->
+<!-- 最終更新：2026.12.21 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>編み物アプリ 無料｜分散減目計算・カウンター・編み図定規 ✿ YUCCHI ✿</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta name="description" content="登録なしで使える無料の編み物アプリ。分散減目・分散増目の計算、目数・段数カウンター、編み図の定規（パソコン・iPad向け）がすぐ使えます。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://webkorisu.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="✿ YUCCHI ✿">
+<meta property="og:title" content="編み物アプリ 無料｜分散減目計算・カウンター・編み図定規 ✿ YUCCHI ✿">
+<meta property="og:description" content="登録なしで使える無料の編み物アプリ。分散減目・分散増目の計算、目数・段数カウンター、編み図の定規（パソコン・iPad向け）がすぐ使えます。">
+<meta property="og:url" content="https://webkorisu.github.io/">
+<meta property="og:image" content="https://webkorisu.github.io/yucchis-portal/assets/hero.jpg">
+<meta property="og:locale" content="ja_JP">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light only;
+    --bg:#FAFAF6;
+    --text:#4F4448;
+    --text-sub:#9A8F8F;
+    --brand:#8B7A3E;
+    --accent:#7A6B5D;
+    --line:#E3DAD5;
+  }
+  @media (prefers-color-scheme: dark){
+    html{background:#FAFAF6 !important;}
+    body{background:#FAFAF6 !important;color:#4F4448 !important;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);}
+  body{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--bg);color:var(--text);
+    font-family:'Zen Maru Gothic',sans-serif;font-weight:500;line-height:1.8;
+    padding:32px 20px;
+    -webkit-text-size-adjust:100%;
+  }
+  .site{width:100%;max-width:480px;text-align:center;}
+
+  header h1{
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-size:clamp(17px,4vw,22px);font-weight:500;letter-spacing:.10em;
+    line-height:1.4;color:var(--text-sub);margin-bottom:5px;
+  }
+  header h2{
+    font-family:'Cormorant Garamond',serif;font-weight:400;
+    font-size:clamp(22px,5vw,36px);line-height:1.2;
+    letter-spacing:.14em;color:var(--text);margin-bottom:10px;
+  }
+  .title-ja-sub{
+    font-family:'Zen Maru Gothic',sans-serif;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    font-size:15px;font-weight:500;letter-spacing:.06em;
+    color:var(--text-sub);margin-bottom:14px;
+  }
+  .title-ja-sub::before,.title-ja-sub::after{
+    content:'';display:block;width:28px;height:1px;
+    background:currentColor;opacity:.45;flex-shrink:0;
+  }
+  /* ブランド名：全アプリ共通の形（デザインルールのまま） */
+  header .brand{
+    font-family:'Cormorant Garamond',serif;
+    font-size:14px;font-weight:400;
+    color:var(--brand);
+    padding-top:0;
+    display:inline-block;
+    line-height:1.4;
+    margin-bottom:30px;
+  }
+  header .brand .brand-deco{
+    font-size:.75em;
+    display:inline-block;
+    vertical-align:.05em;
+  }
+
+  .card{
+    background:#fff;border:1.5px solid var(--line);border-radius:20px;
+    padding:26px 22px 30px;
+  }
+  .card p{font-size:13px;letter-spacing:.04em;color:var(--text-sub);margin-bottom:22px;}
+  .go-btn{
+    display:inline-block;font-family:'Zen Maru Gothic',sans-serif;
+    font-size:15px;font-weight:500;letter-spacing:.1em;
+    color:#fff;background:var(--accent);border:1.5px solid var(--accent);
+    border-radius:999px;padding:12px 34px 14px;text-decoration:none;
+    transition:filter .15s,transform .1s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .go-btn:active{transform:scale(.97);}
+  @media (hover:hover){ .go-btn:hover{filter:brightness(.94);} }
+
+  footer{margin-top:24px;text-align:center;}
+  footer .copy{font-size:11px;color:var(--text-sub);letter-spacing:.03em;}
+</style>
 </head>
 <body>
+<div class="site">
+
   <header>
-    <div class="container">
-      <div class="header-left">
-        <img class="logo" src="https://prog-8.com/images/html/advanced/main_logo.png">
-      </div>
-      <span class="fa fa-bars menu-icon"></span>
-      <div class="header-right">
-        <a href="#">レッスン</a>
-        <a href="#">新規登録</a>
-        <a href="#" class="login">ログイン</a>
-      </div>
-    </div>
+    <h1>編み物アプリ・くらしのアプリ</h1>
+    <h2>Knitting &amp; Life Tools</h2>
+    <p class="title-ja-sub">無料で使える大人かわいいアプリをまとめました</p>
+    <div class="brand"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></div>
   </header>
-  <div class="top-wrapper">
-    <div class="container">
-      <h1>LEARN TO CODE.<br>LEARN TO BE CREATIVE.</h1>
-      <p>Progateはオンラインプログラミング学習サービスです。<br>初心者にもやさしいスライドとレッスンで、ウェブサービスを作りながらプログラミングを学んでいきましょう。</p>
-      <div class="btn-wrapper">
-        <a href="#" class="btn signup">新規登録はこちら</a>
-        <p>or</p>
-        <a href="#" class="btn facebook"><span class="fa fa-facebook"></span>Facebookで登録</a>
-        <a href="#" class="btn twitter"><span class="fa fa-twitter"></span>Twitterで登録</a>
-      </div>
-    </div>
-  </div>
-  <div class="lesson-wrapper">
-    <div class="container">
-      <div class="heading">
-        <h2>Learn Where to Get Started!</h2>
-      </div>
-      <div class="lessons">
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/html.png">
-            <p>HTML & CSS</p>
-          </div>
-          <p class="text-contents">ウェブページの作成に使用される言語です。HTMLとCSSを組み合わせることで、静的なページを作り上げることができます。</p>
-        </div>
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/jQuery.png">
-            <p>jQuery</p>
-          </div>
-          <p class="text-contents">素敵な動きを手軽に実装できるJavaScriptライブラリです。 アニメーション効果をつけたり、Ajax（エイジャックス）を使って外部ファイルを読み込んだりと色々なことができます。</p>
-        </div>
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/ruby.png">
-            <p>Ruby</p>
-          </div>
-          <p class="text-contents">オープンソースの動的なプログラミング言語で、 シンプルさと高い生産性を備えています。大きなWebアプリケーションから小さな日用ツールまで、さまざまなソフトウェアを作ることができます。</p>
-        </div>
-        <div class="lesson">
-          <div class="lesson-icon">
-            <img src="https://prog-8.com/images/html/advanced/php.png">
-            <p>PHP</p>
-          </div>
-          <p class="text-contents">HTMLだけではページの内容を変えることはできません。PHPはHTMLにプログラムを埋め込み、それを可能にします。</p>
-        </div>
-      </div>
-      <div class="clear"></div>
-    </div>
-  </div>
-  <div class="message-wrapper">
-    <div class="container">
-      <div class="heading">
-        <h2>さぁ、あなたもProgateでプログラミングを学んでみませんか?</h2>
-        <h3>Let's learn to code, learn to be creative!</h3>
-      </div>
-      <span class="btn message">さっそく開発する</span>
-    </div>
-  </div>
+
+  <main class="card">
+    <p>編み物とくらしを、ちょっと便利に心地良くするアプリを公開しています。登録なしで使えます。</p>
+    <a class="go-btn" href="https://webkorisu.github.io/yucchis-portal/">アプリ一覧を見る</a>
+  </main>
+
   <footer>
-    <div class="container">
-      <img src="https://prog-8.com/images/html/advanced/footer_logo.png">
-      <p>Learn to Code, Learn to be Creative.</p>
-    </div>
+    <p class="copy">© 2026 YUCCHI — small tools for cozy days</p>
   </footer>
+
+</div>
 </body>
 </html>
